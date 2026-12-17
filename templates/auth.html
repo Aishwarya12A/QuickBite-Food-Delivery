@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}{{ mode|title }} · QuickBite{% endblock %}
+{% block content %}<section class="auth-wrap"><form class="auth-card" method="post"><p class="eyebrow">WELCOME TO QUICKBITE</p><h1>{{ 'Create account' if mode=='register' else 'Login' }}</h1>
+{% if mode=='register' %}<label>Full name<input name="name" required maxlength="80" placeholder="Your name"></label>{% endif %}
+<label>Email<input type="email" name="email" required placeholder="you@example.com"></label><label>Password<input type="password" name="password" required minlength="6" placeholder="At least 6 characters"></label>
+<button class="btn full">{{ 'Create account' if mode=='register' else 'Login' }}</button>
+<p>{% if mode=='register' %}Already registered? <a href="{{ url_for('login') }}">Login</a>{% else %}New to QuickBite? <a href="{{ url_for('register') }}">Create an account</a>{% endif %}</p>
+{% if mode=='login' %}<p class="hint">Admin demo: admin@quickbite.com / Admin@123</p>{% endif %}</form></section>{% endblock %}
