@@ -1,4 +1,3 @@
-
 pipeline {
     agent any
 
@@ -25,10 +24,9 @@ pipeline {
 
         stage('Verify Application') {
             steps {
-                bat 'powershell -NoProfile -Command "$r = Invoke-WebRequest -Uri http://localhost:5001 -UseBasicParsing; if ($r.StatusCode -ne 200) { exit 1 }"'
+                bat 'powershell -NoProfile -Command "$response = Invoke-WebRequest -Uri http://localhost:5001 -UseBasicParsing; if ($response.StatusCode -ne 200) { exit 1 }"'
                 echo 'QuickBite application is responding successfully'
             }
         }
     }
 }
-s
